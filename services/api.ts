@@ -44,3 +44,25 @@ export const fetchMovies = async ({ query }: { query: string }) => {
 //   .request(options)
 //   .then(res => console.log(res.data))
 //   .catch(err => console.error(err));
+
+export const fetchMovieDetails = async (
+  movieId: string
+): Promise<MovieDetails> => {
+  try {
+    const response = await axios.get(
+      `${TMDB_CONFIG.BASE_URL}/movie/${movieId}?api_key=${TMDB_CONFIG.API_KEY}`,
+      {
+        headers: TMDB_CONFIG.headers,
+      }
+    );
+
+    return response.data;
+  } catch (err: any) {
+    console.error(
+      "TMDB fetch error:",
+      err.response?.status,
+      err.response?.data
+    );
+    throw new Error("Failed to fetch movie details");
+  }
+};

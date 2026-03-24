@@ -16,6 +16,7 @@
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/logo.png"
       },
+      "backgroundColor": "#0A0A0A",
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
